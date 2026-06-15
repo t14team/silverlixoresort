@@ -1,0 +1,27 @@
+@model SilverlixoResort.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error — Silverlixo Resort";
+}
+
+<section class="page-header page-header-image" style="background-image: url('/images/hero.jpg');" aria-label="Error">
+    <div class="page-header-overlay" aria-hidden="true"></div>
+    <div class="container page-header-content">
+        <span class="hero-badge">Oops</span>
+        <h1>Something Went Wrong</h1>
+        <p>We apologise for the inconvenience. Please try again or return to the homepage.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="content-card">
+            <h2>An Error Occurred</h2>
+            <p>We were unable to process your request. Our team has been notified and we are working to resolve the issue.</p>
+            @if (Model.ShowRequestId)
+            {
+                <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+            }
+            <a class="btn btn-accent mt-3" asp-controller="Home" asp-action="Index">Return to Homepage</a>
+        </div>
+    </div>
+</section>
